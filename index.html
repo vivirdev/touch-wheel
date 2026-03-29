@@ -3,21 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>גלגל האביב</title>
+<title>טאצ׳ חוגגות אביב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --purple-deep: #5B1A6E;
-  --purple-mid: #7B2D8E;
-  --magenta: #9B3A8E;
-  --purple-light: #8B5E9B;
-  --cyan: #00D4E8;
-  --cyan-glow: #00E5FF;
-  --gold: #FFD700;
-  --gold-dim: #B8960C;
+  --pink: #ee3d85;
+  --pink-dark: #c4326e;
+  --black: #1a1a1a;
+  --white: #ffffff;
+  --gray: #8c8c8c;
 }
 
 html, body {
@@ -29,7 +26,7 @@ html, body {
 }
 
 body {
-  background: var(--purple-deep);
+  background: var(--pink);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -41,7 +38,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: url("Bloomberg Wheel of Fortune 2023.png") center/cover no-repeat;
+  background: url("Light Pink Studio Background.jpg") center/cover no-repeat;
   z-index: 0;
   pointer-events: none;
 }
@@ -79,7 +76,7 @@ body::before {
   position: relative;
   z-index: 2;
   width: 100%;
-  background: #9D50AC;
+  background: #EE3C84;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,6 +90,18 @@ body::before {
 }
 
 /* Title */
+.title-text {
+  color: white;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  animation: fadeDown 0.8s ease-out 0.4s forwards;
+}
+
 .title-img {
   width: clamp(280px, 50vw, 520px);
   height: auto;
@@ -182,14 +191,16 @@ body::before {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 60px;
-  height: 60px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25), 0 2px 4px rgba(0,0,0,0.15);
+  border: 2px solid rgba(238, 61, 133, 0.4);
 }
 
 .center-icon {
@@ -267,7 +278,7 @@ body::before {
 
 /* Spin Button */
 .spin-btn {
-  background: linear-gradient(135deg, var(--cyan) 0%, #00B8D4 100%);
+  background: linear-gradient(135deg, #2a2a2a 0%, #111111 100%);
   color: #fff;
   font-family: 'Heebo', sans-serif;
   font-size: 17px;
@@ -281,9 +292,9 @@ body::before {
   height: 100px;
   cursor: pointer;
   box-shadow:
-    0 4px 15px rgba(0, 212, 232, 0.35),
+    0 4px 15px rgba(0, 0, 0, 0.35),
     0 8px 30px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255,255,255,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.15),
     inset 0 -2px 4px rgba(0,0,0,0.2);
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   position: relative;
@@ -313,7 +324,7 @@ body::before {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2px solid rgba(0, 212, 232, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.2);
   pointer-events: none;
   transition: all 0.3s ease;
 }
@@ -321,21 +332,21 @@ body::before {
 .spin-btn:hover:not(:disabled) {
   transform: scale(1.12);
   box-shadow:
-    0 6px 25px rgba(0, 212, 232, 0.5),
+    0 6px 25px rgba(0, 0, 0, 0.5),
     0 12px 40px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255,255,255,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.15),
     inset 0 -2px 4px rgba(0,0,0,0.2);
 }
 
 .spin-btn:hover:not(:disabled)::after {
-  border-color: rgba(0, 212, 232, 0.5);
+  border-color: rgba(255, 255, 255, 0.5);
   inset: -6px;
 }
 
 .spin-btn:active:not(:disabled) {
   transform: scale(0.95);
   box-shadow:
-    0 2px 8px rgba(0, 212, 232, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.3),
     0 4px 15px rgba(0, 0, 0, 0.3),
     inset 0 2px 6px rgba(0,0,0,0.3);
 }
@@ -398,7 +409,7 @@ body::before {
 }
 
 .modal {
-  background: linear-gradient(to bottom, #ffffff 0%, #B274AA 100%);
+  background: linear-gradient(to bottom, #ffffff 0%, #f0a0c0 100%);
   border-radius: 25px;
   padding: 50px 50px 40px;
   max-width: 620px;
@@ -423,7 +434,7 @@ body::before {
 }
 
 .modal-close {
-  background: var(--purple-mid);
+  background: var(--pink);
   color: white;
   border: none;
   padding: 12px 40px;
@@ -433,11 +444,11 @@ body::before {
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 4px 12px rgba(123, 45, 142, 0.3);
+  box-shadow: 0 4px 12px rgba(238, 61, 133, 0.3);
 }
 
 .modal-close:hover {
-  background: var(--purple-deep);
+  background: var(--pink-dark);
   transform: translateY(-1px);
 }
 
@@ -471,8 +482,8 @@ body::before {
 }
 
 @keyframes spinPulse {
-  0%, 100% { box-shadow: 0 6px 30px rgba(0, 212, 232, 0.4), 0 2px 10px rgba(0,0,0,0.3); }
-  50% { box-shadow: 0 6px 40px rgba(0, 212, 232, 0.7), 0 2px 15px rgba(0,0,0,0.3), 0 0 60px rgba(0, 212, 232, 0.3); }
+  0%, 100% { box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4), 0 2px 10px rgba(0,0,0,0.3); }
+  50% { box-shadow: 0 6px 40px rgba(255, 255, 255, 0.3), 0 2px 15px rgba(0,0,0,0.3), 0 0 60px rgba(255, 255, 255, 0.15); }
 }
 
 .spin-btn:not(:disabled) {
@@ -483,6 +494,7 @@ body::before {
 /* Mobile / tablet: buttons below wheel */
 @media (max-width: 768px) {
   .page-content { padding: 20px 16px 0; }
+  .title-text { font-size: clamp(26px, 7vw, 40px); margin-bottom: 12px; }
   .title-img { width: clamp(180px, 60vw, 320px); margin-bottom: 16px; }
   .subtitle { font-size: 13px; line-height: 1.6; margin-bottom: 24px; max-width: 90vw; }
   .subtitle strong { font-size: 14px; margin-top: 6px; }
@@ -505,6 +517,7 @@ body::before {
 
 @media (max-width: 480px) {
   .page-content { padding: 16px 12px 0; }
+  .title-text { font-size: clamp(22px, 7vw, 32px); }
   .title-img { width: 55vw; margin-bottom: 12px; }
   .subtitle { font-size: 12px; line-height: 1.5; margin-bottom: 16px; }
   .subtitle strong { font-size: 13px; }
@@ -517,18 +530,18 @@ body::before {
 <div class="suspense-overlay" id="suspenseOverlay"></div>
 
 <header class="site-header">
-  <img src="Bloomberg Wheel of Fortune Style 1.png" alt="Bloomberg Sagol Center for City Leadership at Tel Aviv University" class="header-logo" />
+  <img src="WhatsApp Image 2026-03-29 at 12.52.22.jpeg" alt="Touch Graphic Design Studio" class="header-logo" />
 </header>
 
 <div class="page-content">
 
   <!-- Title -->
-  <img src="Bloomberg Wheel of Fortune.svg" alt="גלגל האביב" class="title-img" />
+  <h1 class="title-text">טאצ׳ חוגגות אביב</h1>
 
   <!-- Subtitle -->
   <p class="subtitle">
-    לרגל האביב וחג הפסח- מוזמנים ומוזמנות לחצי שעה של פעילות צוותית.
-    <strong>כל אחד מסובב את הגלגל בתורו ועונה על השאלה שעולה, בהצלחה!</strong>
+    לרגל חג האביב - ולאור התקופה המאתגרת, רגע קטן לעצור, להרים כוסית לפסח
+    <br>ולהכיר קצת מחדש, ולחייך
   </p>
 
   <!-- Wheel + Button area: always fits in viewport -->
@@ -536,22 +549,22 @@ body::before {
     <div class="wheel-stage" id="wheelStage">
       <canvas id="wheelCanvas"></canvas>
       <div class="wheel-center">
-        <img src="Bloomberg Wheel 2023.svg" alt="" class="center-icon" />
+        <img src="Facebook Image.png" alt="Touch Graphic Design Studio" class="center-icon" />
       </div>
       <div class="pointer">
         <svg viewBox="0 0 44 56" fill="none">
           <defs>
             <linearGradient id="ptrGrad" x1="22" y1="0" x2="22" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1A3040"/>
-              <stop offset="100%" stop-color="#001F30"/>
+              <stop offset="0%" stop-color="#ff4d94"/>
+              <stop offset="100%" stop-color="#cc2266"/>
             </linearGradient>
             <filter id="ptrShadow">
-              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.5"/>
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.4"/>
             </filter>
           </defs>
-          <path d="M22 52L5 14A18 18 0 0 1 39 14L22 52z" fill="url(#ptrGrad)" filter="url(#ptrShadow)" stroke="#0A1820" stroke-width="1.5"/>
-          <circle cx="22" cy="16" r="5.5" fill="#1A3040" stroke="#2A4A5A" stroke-width="1"/>
-          <circle cx="22" cy="16" r="3" fill="#2A4A5A"/>
+          <path d="M22 52L5 14A18 18 0 0 1 39 14L22 52z" fill="url(#ptrGrad)" filter="url(#ptrShadow)" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="22" cy="16" r="5.5" fill="#ee3d85" stroke="#fff" stroke-width="1"/>
+          <circle cx="22" cy="16" r="3" fill="#fff"/>
         </svg>
       </div>
     </div>
@@ -580,28 +593,28 @@ body::before {
 // ---- DATA ----
 // 13 questions, alternating colors
 const SEGMENTS = [
-  { q: "ספרו במשפט אחד מה אתם מאחלים לצוות לרגל החג", color: "#B9FFFF", textColor: "#1a2a3a", accent: "#d0ffff", emoji: "🌸" },
-  { q: "מהו האתגר הקשה ביותר איתו התמודדתם במהלך המלחמה?", color: "#A32990", textColor: "#fff", accent: "#B83DA5", emoji: "💪" },
-  { q: "אם היה לכם גביע- למי הייתם מעניקים אותו עכשיו?", color: "#B274AA", textColor: "#fff", accent: "#C488BC", emoji: "🏆" },
-  { q: "את מי מהצוות יצא לכם להכיר יותר לעומק מאז תחילת המלחמה?", color: "#00FFFF", textColor: "#1a2a3a", accent: "#33ffff", emoji: "🤝" },
-  { q: "ספרו על משהו חדש שלמדתם בתקופה האחרונה", color: "#B9FFFF", textColor: "#1a2a3a", accent: "#d0ffff", emoji: "📚" },
-  { q: "איזו התחלה חדשה אתם מאחלים לעצמכם לקראת האביב?", color: "#7B2B8B", textColor: "#fff", accent: "#8E3FA2", emoji: "🌱" },
-  { q: "מה תרצו לנקות מעצמכם לקראת פסח והאביב?", color: "#B274AA", textColor: "#fff", accent: "#C488BC", emoji: "✨" },
-  { q: "ספרו על רגע אחד בו הצלחתם לנשום ואפילו להנות לאחרונה", color: "#00FFFF", textColor: "#1a2a3a", accent: "#33ffff", emoji: "😌" },
-  { q: "ספרו על משהו שעשיתם שגרם לכם להיות גאים בעצמכם?", color: "#B9FFFF", textColor: "#1a2a3a", accent: "#d0ffff", emoji: "🌟" },
-  { q: "משהו אחד שממש בא לכם לאכול ולא יצא לכם בתקופה הזו?", color: "#A32990", textColor: "#fff", accent: "#B83DA5", emoji: "🍽️" },
-  { q: "איפה הכי תרצו לטייל בחג אם זה יתאפשר?", color: "#B274AA", textColor: "#fff", accent: "#C488BC", emoji: "✈️" },
-  { q: "מתי בחודש האחרון הייתם גאים להיות חלק מהרשות?", color: "#7B2B8B", textColor: "#fff", accent: "#8E3FA2", emoji: "🏛️" },
-  { q: "מהו העוגן האישי שעוזר לכם לשמור על השפיות בתקופה הזו?", color: "#00FFFF", textColor: "#1a2a3a", accent: "#33ffff", emoji: "⚓" },
+  { q: "מה המאכל הכי מוזר שאכלת אי פעם?", color: "#ee3d85", textColor: "#fff", accent: "#f4609e", emoji: "🍽️" },
+  { q: "ספרי משהו שאף אחת כאן לא יודעת עלייך", color: "#ffffff", textColor: "#1a1a1a", accent: "#f5f5f5", emoji: "🤫" },
+  { q: "איזה הרגל מוזר יש לך בזמן עבודה שאף אחד לא שם לב אליו?", color: "#1a1a1a", textColor: "#fff", accent: "#333333", emoji: "🔍" },
+  { q: "משהו קטן שמשגע אותך בעבודה", color: "#8c8c8c", textColor: "#1a1a1a", accent: "#999999", emoji: "😤" },
+  { q: "מה נותן לך מוטיבציה ביום עמוס?", color: "#ee3d85", textColor: "#fff", accent: "#f4609e", emoji: "💪" },
+  { q: "משהו מצחיק שקרה לך בזום / פגישה", color: "#ffffff", textColor: "#1a1a1a", accent: "#f5f5f5", emoji: "😂" },
+  { q: "איזה פרויקט הכי נהנית לעבוד עליו ולמה?", color: "#1a1a1a", textColor: "#fff", accent: "#333333", emoji: "✨" },
+  { q: "מה הבקשה הכי הזויה שקיבלת מלקוח?", color: "#8c8c8c", textColor: "#1a1a1a", accent: "#999999", emoji: "🤯" },
+  { q: "פאדיחה שקרתה לך מול לקוח 😅", color: "#ee3d85", textColor: "#fff", accent: "#f4609e", emoji: "😅" },
+  { q: "לקוח שאת לא תשכחי (לטוב או לרע)", color: "#ffffff", textColor: "#1a1a1a", accent: "#f5f5f5", emoji: "💭" },
+  { q: "רגע בעבודה שכמעט נשברת בו", color: "#1a1a1a", textColor: "#fff", accent: "#333333", emoji: "😮‍💨" },
+  { q: "רגע אחד בעבודה שהיית ממש גאה בעצמך", color: "#8c8c8c", textColor: "#1a1a1a", accent: "#999999", emoji: "🌟" },
+  { q: "אם לא היית עושה את מה שאת עושה היום — מה היית?", color: "#ee3d85", textColor: "#fff", accent: "#f4609e", emoji: "🔮" },
 ];
 
 // Active segments — shrinks as questions are answered
 // Score color pairs: 0 = identical, 1 = same family (both cyan or both purple), 2 = different family
 function colorDistance(a, b) {
   if (a === b) return 0;
-  const cyans = ['#B9FFFF', '#00FFFF'];
-  const purples = ['#B274AA', '#A32990', '#7B2B8B'];
-  if ((cyans.includes(a) && cyans.includes(b)) || (purples.includes(a) && purples.includes(b))) return 1;
+  const light = ['#ee3d85', '#ffffff'];
+  const dark = ['#1a1a1a', '#8c8c8c'];
+  if ((light.includes(a) && light.includes(b)) || (dark.includes(a) && dark.includes(b))) return 1;
   return 2;
 }
 
@@ -771,13 +784,13 @@ function drawWheel(rotation, highlightIndex) {
     ctx.closePath();
     ctx.clip();
 
-    const isDark = seg.textColor === '#1a2a3a';
+    const isDark = seg.textColor !== '#fff';
     const screenW = window.innerWidth;
     const fontSize = screenW <= 400 ? Math.max(5.5, Math.min(9, size / 75))
                    : screenW <= 768 ? Math.max(7, Math.min(11, size / 65))
                    : Math.max(10, Math.min(15, size / 55));
-    ctx.font = `700 ${fontSize}px Heebo, sans-serif`;
-    ctx.fillStyle = isDark ? '#1a2a3a' : 'white';
+    ctx.font = `900 ${fontSize}px Heebo, sans-serif`;
+    ctx.fillStyle = seg.textColor;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
 
@@ -803,10 +816,8 @@ function drawWheel(rotation, highlightIndex) {
     const textCenterR = (textOuterR + textInnerR) / 2;
     const perpAngle = midAngle + Math.PI / 2;
 
-    if (!isDark) {
-      ctx.shadowColor = 'rgba(0,0,0,0.4)';
-      ctx.shadowBlur = 3;
-    }
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
 
     for (let li = 0; li < lines.length; li++) {
       const perpOffset = (li - (lines.length - 1) / 2) * lineHeight;
@@ -836,7 +847,7 @@ function drawWheel(rotation, highlightIndex) {
   ctx.restore();
 
   // === CENTER MEDALLION (metallic gradient circles) ===
-  const centerR = size * 0.038;
+  const centerR = size * 0.058;
 
   // Shadow behind center medallion
   ctx.save();
@@ -1259,7 +1270,7 @@ function launchConfetti() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
-  const colors = ['#FFD700', '#00D4E8', '#FF6B9D', '#9B3A8E', '#00E5FF', '#FFF', '#8B5E9B'];
+  const colors = ['#ee3d85', '#ffffff', '#1a1a1a', '#8c8c8c', '#f4609e', '#FFD700', '#ff9ec2'];
   const particles = [];
 
   for (let i = 0; i < 100; i++) {
